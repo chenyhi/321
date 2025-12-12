@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人主页</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-light: #f5f5f5;
+      --bg-dark: #1f1f1f;
+      --card-light: #ffffff;
+      --card-dark: #2a2a2a;
+      --primary: #3b82f6;
+      --accent: #f97316;
+      --text-light: #1f2937;
+      --text-dark: #e5e7eb;
+      --shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.12));
+      color: var(--text-light);
+      font-family: inherit;
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(79, 70, 229, 0.2));
+      color: var(--text-dark);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #475569;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #0f172a;
+      background: rgba(59, 130, 246, 0.12);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s;
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+      background: rgba(59, 130, 246, 0.2);
+    }
+
+    .content-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    section h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    section p {
+      margin: 0;
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .timeline-item span {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .timeline-item div {
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .projects {
+      display: grid;
+      gap: 20px;
+    }
+
+    .project-card {
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-card h3 {
+      margin: 0;
+    }
+
+    .project-card a {
+      align-self: flex-start;
+      text-decoration: none;
+      color: #fff;
+      background: var(--primary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .project-card a:hover {
+      background: #2563eb;
+    }
+
+    footer {
+      text-align: center;
+      margin: 40px 0 20px;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* 深色模式 */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 118, 110, 0.6));
+        color: var(--text-dark);
+      }
+
+      header, section {
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text-dark);
+      }
+
+      header p,
+      section p,
+      .timeline-item div {
+        color: #cbd5f5;
+      }
+
+      nav a {
+        color: #f8fafc;
+        background: rgba(59, 130, 246, 0.2);
+      }
+
+      nav a:hover {
+        background: rgba(59, 130, 246, 0.35);
+      }
+
+      .skill-pill {
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+      }
+
+      .project-card {
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 24px;
+      }
+
+      nav {
+        flex-direction: column;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item span {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>陈奕乐</h1>
+      <p>专注把复杂的需求转化为优雅的体验，用设计与代码连接用户与产品。</p>
+      <nav aria-label="主导航">
+        <a href="#about">关于我</a>
+        <a href="#skills">技能栈</a>
+        <a href="#experience">经历</a>
+        <a href="#projects">项目</a>
+        <a href="#contact">联系我</a>
+      </nav>
+    </header>
+
+    <main class="content-grid">
+      <section id="about">
+        <h2>👋 关于我</h2>
+        <p>
+          嗨，我是陈奕乐，一名热爱交互和前端的设计师。喜欢探索视觉语言与产品逻辑之间的平衡，
+          用简洁有力的界面传达信息。工作之外，迷恋摄影，常在清晨街角捕捉微光与色彩。
+        </p>
+      </section>
+
+      <section id="skills">
+        <h2>🧰 技能栈</h2>
+        <div class="skills">
+          <span class="skill-pill">Figma / Sketch</span>
+          <span class="skill-pill">Webflow</span>
+          <span class="skill-pill">HTML5 &amp; CSS3</span>
+          <span class="skill-pill">Tailwind / Sass</span>
+          <span class="skill-pill">JavaScript / Vue</span>
+          <span class="skill-pill">Design System</span>
+          <span class="skill-pill">UX Writing</span>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>📆 经历</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span>2023 - 至今</span>
+            <div>Bluewave · 高级产品设计师</div>
+          </div>
+          <div class="timeline-item">
+            <span>2020 - 2023</span>
+            <div>GlintLab · 设计系统负责人</div>
+          </div>
+          <div class="timeline-item">
+            <span>2018 - 2020</span>
+            <div>Freelancer · 品牌与网页设计</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>🚀 项目精选</h2>
+        <div class="projects">
+          <div class="project-card">
+            <h3>FlowNote · 智能笔记</h3>
+            <p>主导信息架构、动效与前端实现，把知识卡片以瀑布流网格呈现，提升 30% 检索效率。</p>
+            <a href="#">了解更多</a>
+          </div>
+          <div class="project-card">
+            <h3>Atlas Design System</h3>
+            <p>搭建跨平台组件库，制定色彩与排版规范，实现设计到代码的统一语言。</p>
+            <a href="#">查看案例</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>📫 联系我</h2>
+        <p>邮箱：2268735609@qq.com</p>
+        <p>电话：13552452725</p>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 陈奕乐
+    </footer>
+  </div>
+</body>
+</html>
