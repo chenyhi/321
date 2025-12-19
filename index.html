@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>个人简历</title>
+  <style>
+    /* 全局样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    /* 动画效果 */
+    .fade-in {
+      animation: fadeIn 1s ease-in-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* 布局容器 */
+    .resume {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #007acc;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      color: #007acc;
+      border-bottom: 2px solid #007acc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.3rem;
+    }
+
+    .info, .experience, .education, .skills {
+      padding: 1rem;
+      background-color: #f9fbfd;
+      border-left: 4px solid #007acc;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .info:hover,
+    .experience:hover,
+    .education:hover,
+    .skills:hover {
+      transform: translateY(-4px);
+    }
+
+    .info p, .experience p, .education p, .skills p {
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 1rem;
+    }
+
+    ul li::before {
+      content: "•";
+      color: #007acc;
+      margin-right: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .resume {
+        padding: 1rem;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      section h2 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume fade-in">
+    <header>
+      <h1>陈奕乐</h1>
+      <p>前端开发工程师 | 热衷于用户体验与界面设计</p>
+    </header>
+
+    <section class="info">
+      <h2>个人信息</h2>
+      <p>📧 邮箱：2268735609@qq.com</p>
+      <p>📱 电话：2268735609@qq.com</p>
+      <p>💼 GitHub：<a href="https://github.com/lijunjie" target="_blank">github.com/lijunjie</a></p>
+      <p>📍 地址：北京市海淀区</p>
+    </section>
+
+    <section class="experience">
+      <h2>工作经历</h2>
+      <p><strong>柬科技有限公司 | 前端开发工程师</strong>（2022 - 至今）</p>
+      <ul>
+        <li>负责多个 Web 项目的开发与维护</li>
+        <li>主导重构老旧组件库，提高性能 30%</li>
+        <li>与产品设计协作优化用户界面</li>
+      </ul>
+    </section>
+
+    <section class="education">
+      <h2>教育背景</h2>
+      <p><strong>国家开发大学</strong> — 计算机科学与技术（2018 - 2022）</p>
+      <ul>
+        <li>主修：前端技术、数据结构、软件工程</li>
+        <li>获得优秀学生奖学金</li>
+      </ul>
+    </section>
+
+    <section class="skills">
+      <h2>技能</h2>
+      <ul>
+        <li>HTML5 / CSS3 / JavaScript</li>
+        <li>React / Vue / TypeScript</li>
+        <li>响应式设计与跨浏览器兼容</li>
+        <li>Git / Webpack / REST API</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
